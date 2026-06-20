@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #EA580C;
+  --color-primary-hover: #C2410C;
+  --color-primary-tint: #FFF7ED;
+  --color-accent: #D97706;
+
+  --font-heading: "DM Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --radius-card: 8px;
+  --radius-btn: 6px;
+}
+
+@plugin "@tailwindcss/forms";
+
+@layer base {
+  body {
+    @apply font-body bg-stone-50 text-stone-900 antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading text-stone-900;
+  }
+}

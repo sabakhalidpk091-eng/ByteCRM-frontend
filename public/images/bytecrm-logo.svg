@@ -1,0 +1,23 @@
+<svg width="160" height="40" viewBox="0 0 160 40" xmlns="http://www.w3.org/2000/svg">
+  <!-- Navy Blue Circle Background -->
+  <circle cx="20" cy="20" r="18" fill="#1e3a5f"/>
+  
+  <!-- White B Letter -->
+  <path d="M12 10 L12 30 L20 30 C22.5 30 24 28.5 24 26.5 C24 25.2 23.2 24.2 22 23.8 C23.2 23.4 24 22.4 24 21 C24 19 22.5 17.5 20 17.5 L12 17.5 Z M15 20 L19 20 C20 20 20.8 20.8 20.8 21.8 C20.8 22.8 20 23.5 19 23.5 L15 23.5 Z M15 26 L19 26 C20 26 20.8 26.8 20.8 27.8 C20.8 28.8 20 29.5 19 29.5 L15 29.5 Z" fill="white"/>
+  
+  <!-- Orange Pixel Decorations -->
+  <rect x="6" y="6" width="2.5" height="2.5" fill="#ff6b35" opacity="0.9"/>
+  <rect x="10" y="4" width="2.5" height="2.5" fill="#ff6b35" opacity="0.7"/>
+  <rect x="31" y="6" width="2.5" height="2.5" fill="#ff6b35" opacity="0.9"/>
+  
+  <!-- Three User Dots (CRM Contacts) -->
+  <circle cx="16" cy="34" r="1.5" fill="#ff6b35"/>
+  <circle cx="20" cy="34" r="1.5" fill="#ff6b35"/>
+  <circle cx="24" cy="34" r="1.5" fill="#ff6b35"/>
+  
+  <!-- ByteCRM Text -->
+  <g>
+    <text x="45" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1e3a5f">Byte</text>
+    <text x="85" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#ff6b35">CRM</text>
+  </g>
+</svg>
