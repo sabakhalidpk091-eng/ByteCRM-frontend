@@ -1,8 +1,21 @@
 import axios from 'axios';
 import { useAuthStore } from '../stores/authStore';
 
+// Determine the API base URL intelligently
+const getBaseURL = () => {
+  const envUrl = import.meta.env.VITE_API_URL;
+  if (envUrl && envUrl.trim() !== '') {
+    return envUrl.trim().replace(/\/+$/, '');
+  }
+  // In live production browser environment without explicit VITE_API_URL:
+  if (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+    return 'https://byte-crm-backend.vercel.app';
+  }
+  return 'http://localhost:8000';
+};
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000',
+  baseURL: getBaseURL(),
 });
 
 // Request Interceptor: Attach JWT Bearer Token if present
@@ -38,3 +51,4 @@ api.interceptors.response.use(
 );
 
 export default api;
+

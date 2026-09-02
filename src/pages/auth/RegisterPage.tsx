@@ -54,7 +54,7 @@ export const RegisterPage: React.FC = () => {
 
       if (registerRes.data && registerRes.data.success) {
         const { token, user } = registerRes.data.data;
-        
+
         // Create auth user object
         const authUser = {
           id: user.id || user._id,
@@ -66,7 +66,7 @@ export const RegisterPage: React.FC = () => {
 
         // Set auth state
         setAuth(authUser, token);
-        
+
         // Set API default header
         api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
@@ -76,7 +76,7 @@ export const RegisterPage: React.FC = () => {
         throw new Error(registerRes.data?.message || 'Registration failed');
       }
     } catch (err: any) {
-      const message = err.response?.data?.message || err.message || 'Registration failed. Please try again.';
+      const message = err.response?.data?.detail || err.response?.data?.message || err.message || 'Registration failed. Please try again.';
       setApiError(message);
     } finally {
       setIsLoading(false);
@@ -90,7 +90,7 @@ export const RegisterPage: React.FC = () => {
         {/* Subtle background decoration */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.12),transparent)] pointer-events-none" />
         <div className="absolute top-[20%] left-[10%] w-[350px] h-[350px] bg-orange-500 rounded-full blur-[80px] opacity-60 pointer-events-none" />
-        
+
         {/* Top brand identifier */}
         <div className="flex items-center gap-3 relative z-10">
           <div className="w-10 h-10 rounded-xl bg-white text-orange-600 flex items-center justify-center font-bold text-2xl shadow-lg">
