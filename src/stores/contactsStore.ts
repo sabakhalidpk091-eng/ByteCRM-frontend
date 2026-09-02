@@ -34,6 +34,12 @@ interface ContactsStore {
 const normalizeContact = (c: any): Contact => ({
   ...c,
   id: c._id || c.id,
+  firstName: c.firstName || c.first_name || '',
+  lastName: c.lastName || c.last_name || '',
+  email: c.email || '',
+  phone: c.phone || '',
+  accountId: typeof c.account_id === 'object' ? (c.account_id?.id || '') : (c.accountId || c.account_id || ''),
+  status: c.status || 'active',
 });
 
 export const useContactsStore = create<ContactsStore>((set) => ({
@@ -53,10 +59,10 @@ export const useContactsStore = create<ContactsStore>((set) => ({
         Array.isArray(responseData.data?.contacts)
           ? responseData.data.contacts
           : Array.isArray(responseData.data?.docs)
-          ? responseData.data.docs
-          : Array.isArray(responseData.data)
-          ? responseData.data
-          : [];
+            ? responseData.data.docs
+            : Array.isArray(responseData.data)
+              ? responseData.data
+              : [];
       const contactsArray = rawArray.map(normalizeContact);
       const pagination: PaginationMeta = {
         total: responseData.data?.total || 0,

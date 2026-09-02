@@ -49,9 +49,11 @@ export const DealDrawer: React.FC<DealDrawerProps> = ({
   const { user } = useAuthStore();
 
   useEffect(() => {
-    fetchAccounts();
-    fetchContacts();
-  }, []);
+    if (isOpen) {
+      fetchAccounts();
+      fetchContacts();
+    }
+  }, [isOpen]);
 
   const {
     register,

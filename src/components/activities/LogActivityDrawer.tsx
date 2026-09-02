@@ -39,11 +39,13 @@ export const LogActivityDrawer: React.FC<LogActivityDrawerProps> = ({
   const { leads, fetchLeads } = useLeadsStore();
 
   useEffect(() => {
-    fetchAccounts();
-    fetchContacts();
-    fetchDeals();
-    fetchLeads();
-  }, []);
+    if (isOpen) {
+      fetchAccounts();
+      fetchContacts();
+      fetchDeals();
+      fetchLeads();
+    }
+  }, [isOpen]);
 
   const {
     register,

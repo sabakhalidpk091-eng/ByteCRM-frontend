@@ -48,19 +48,21 @@ export const TaskDrawer: React.FC<TaskDrawerProps> = ({
   const { user: loggedInUser } = useAuthStore();
 
   useEffect(() => {
-    fetchAccounts();
-    fetchContacts();
-    fetchDeals();
-    fetchLeads();
-    fetchUsers();
-  }, []);
+    if (isOpen) {
+      fetchAccounts();
+      fetchContacts();
+      fetchDeals();
+      fetchLeads();
+      fetchUsers();
+    }
+  }, [isOpen]);
 
   // Fallback: agar users API fail ho toh logged-in user use karo
   const availableUsers = users.length > 0
     ? users
     : loggedInUser
-    ? [{ id: loggedInUser.id || '', name: loggedInUser.name || loggedInUser.email, email: loggedInUser.email, role: loggedInUser.role || 'admin' }]
-    : [];
+      ? [{ id: loggedInUser.id || '', name: loggedInUser.name || loggedInUser.email, email: loggedInUser.email, role: loggedInUser.role || 'admin' }]
+      : [];
 
   const {
     register,
