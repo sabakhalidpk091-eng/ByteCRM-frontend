@@ -9,7 +9,7 @@ const getBaseURL = () => {
   }
   // In live production browser environment without explicit VITE_API_URL:
   if (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-    return 'https://byte-crm-backend.vercel.app';
+    return 'https://byte-c-rm.vercel.app';
   }
   return 'http://localhost:8000';
 };
